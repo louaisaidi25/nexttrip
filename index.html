@@ -953,30 +953,4 @@ document.getElementById('admin-modal').style.display = 'none';
   });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  // الاتصال بقاعدة بيانات NextTrip
-  const supabaseClient = window.supabase.createClient(
-    "https://qkkmhkuegtupjkzhuan.supabase.co",
-    "sb_publishable_qqpGwi5RpR9cCg_cI6iSCQ_RjJbIKrm"
-  );
-
-  // اختبار الاتصال
-  async function testSupabaseConnection() {
-    const { data, error } = await supabaseClient
-      .from("destinations")
-      .select("*");
-
-    if (error) {
-      console.error("Supabase Error:", error.message);
-      return;
-    }
-
-    console.log("Supabase Connected Successfully!");
-    console.log("Destinations:", data);
-  }
-
-  testSupabaseConnection();
-</script>
 </body></html>
